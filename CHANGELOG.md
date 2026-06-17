@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. Format based on Keep a Changelog.
 
+## [2.10.4] — 2026-06-17
+
+### Fixed
+- **All skills — removed the phantom `DATA_getCreditBalance` MCP tool.** Verified against the live SE Ranking MCP: the only account/system tool is `DATA_getSubscription` (returns `units_left` at 0 credits) — there is no `DATA_getCreditBalance`. Every reference across `skills/`, `README.md`, `CONTRIBUTING.md`, and the `seo-api` example now uses `DATA_getSubscription`. This supersedes the v2.10.1 entry below: the "not an alias / ~8.6M gap" finding came from the smoke-test calling a tool that does not exist in the MCP and is not reproducible.
+
 ## [2.10.3] — 2026-06-03
 
 Patch release. Adds release automation and ships the first signed (Verified) release.

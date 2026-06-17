@@ -77,7 +77,6 @@ LLM-engine visibility data.
 ### Account & system (~4 tools)
 
 - `DATA_getSubscription` — plan info. Returns `{ subscription_info: { status, units_limit, units_left, start_date, expiraton_date } }`. **`units_left` is the figure to forecast against** — it matches the official credit-system docs.
-- `DATA_getCreditBalance` — returns `{ limit, used }`. **Not an alias of `getSubscription`:** the two report different remaining-credit figures that do not reconcile against `limit` (an ~8.6M gap observed in testing). Use it as a secondary view only; forecast from `getSubscription.units_left`.
 - `DATA_getUserProfile` — user identity + workspace.
 
 ## Project API surfaces
