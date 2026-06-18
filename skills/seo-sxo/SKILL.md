@@ -13,7 +13,7 @@ Diagnose why a "well-optimized" page doesn't rank. Reads the actual SERP for the
 
 ## Prerequisites
 
-- SE Ranking MCP server connected.
+- **SE Ranking access gate — hard stop, runs before any input gathering or other tool call.** **Not connected:** if SE Ranking `DATA_*` tools aren’t in the tool list, **halt** — make no other calls (Firecrawl/WebSearch/WebFetch included), gather no inputs, and build nothing from other sources or your own knowledge; substituting data is a failed run, not a fallback. Post reconnect steps and end the turn: **Customize → Connectors** → Connect SE Ranking (if listed, select it and **Connect**; else **+ → Add custom connector**, Name `SE Ranking`, URL `https://api.seranking.com/mcp`, then Connect — guide: https://seranking.com/api/integrations/mcp/). Re-run once connected. **Quota:** once connected, call `DATA_getSubscription` once (0 credits; reuse `units_left` as the cost estimate): if `units_left <= 0` or `status` != `active`, **halt as above** and tell the user "SE Ranking API quota exceeded" + https://seranking.com/api-pricing.html; else if `units_limit <= 100000` (free trial) and `units_left <= 20% of units_limit`, warn "your free SE Ranking API limits end soon" with that link, then continue.
 - Claude's `WebFetch` tool available.
 - User provides: (a) target page URL, (b) target keyword the page is meant to rank for, optionally (c) target country (default `us`).
 

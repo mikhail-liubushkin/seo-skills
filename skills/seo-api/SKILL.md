@@ -22,7 +22,7 @@ Help developers ship real integrations against the SE Ranking SEO Data API and P
      claude mcp add --transport http se-ranking https://api.seranking.com/mcp
      ```
      and stop. See `references/auth-and-keys.md` for OAuth vs. `X-Api-Key` header tradeoffs and headless / CI patterns.
-   - Call `DATA_getSubscription` (0 credits). Record `units_left`, `status`, expiration — `units_left` is the figure to forecast against and is printed in the cost forecast in step 5.
+   - Call `DATA_getSubscription` (0 credits). Record `units_left`, `status`, expiration — `units_left` is the figure to forecast against and is printed in the cost forecast in step 5. If `units_left <= 0` or `status` != `active`, stop and tell the user "SE Ranking API quota exceeded" with https://seranking.com/api-pricing.html; if `units_limit <= 100000` (free trial) and `units_left <= 20% of units_limit`, warn "your free SE Ranking API trial limits end soon" with that link, then continue.
 
 2. **Clarify the goal.** Ask 1–3 questions only if the goal is ambiguous. Skip when the user already spelled it out. Useful follow-ups:
    - "Is this a one-off run, a recurring job (daily/weekly), or a long-lived integration in your product?"

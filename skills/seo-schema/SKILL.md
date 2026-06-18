@@ -55,7 +55,7 @@ Detect, validate, and generate Schema.org JSON-LD for a page. Output is paste-re
    - Re-run the same validation rubric from step 3 on the generated blocks.
    - Surface any required fields still marked `{REPLACE: ...}`.
 
-7. **Optional: benchmark against top SERP results** `DATA_getSerpResults` + `mcp__firecrawl-mcp__firecrawl_scrape`
+7. **Optional: benchmark against top SERP results** `DATA_getSerpResults` + `mcp__firecrawl-mcp__firecrawl_scrape` *(only if SE Ranking MCP is connected — skip silently if not; this is the skill's sole SE Ranking call)*
    - Identify the page's primary keyword (from `<title>` or user input).
    - Pull top 10 organic results.
    - **If Firecrawl available:** scrape each of the top 10 (10 Firecrawl credits). For each, parse JSON-LD blocks from the returned `html` and list detected `@type`s. This produces real schema data, not inferences from markdown.

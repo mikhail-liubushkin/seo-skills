@@ -8,9 +8,9 @@ The pattern was duplicated 6+ times across SKILL.md files until v2.7.0; centrali
 
 ## The 3-stage preflight
 
-### Stage A — SE Ranking credit balance (`DATA_getSubscription`)
+### Stage A — SE Ranking access gate (`DATA_getSubscription`)
 
-Call `DATA_getSubscription` before running anything that costs SE Ranking credits (0 credits; returns `units_left`, `units_limit`, `status`). Surface the remaining balance and the per-skill estimate to the user before continuing, in this canonical shape:
+Call `DATA_getSubscription` before running anything that costs SE Ranking credits (0 credits; returns `units_left`, `units_limit`, `status`). Each skill's **SE Ranking access gate** (in its Prerequisites) uses this same call to enforce the not-connected check and the quota stops (100% → stop; trial near-limit → warn). Surface the remaining balance and the per-skill estimate before continuing, in this canonical shape:
 
 ```
 Remaining: {n} credits. Estimated cost: ~{n} credits. Continue? (y/N)
